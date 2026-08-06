@@ -19,8 +19,8 @@ Prerequisites
 Python 3.11+
 A Google Cloud project with billing enabled
 Application Default Credentials:
-gcloud auth application-default login
-gcloud services enable aiplatform.googleapis.com
+**gcloud auth application-default login
+gcloud services enable aiplatform.googleapis.com**
 Permission to create and deploy Vertex AI Vector Search resources. The included provisioning command creates them after you choose a metric.
 Setup
 python -m venv .venv
@@ -32,13 +32,13 @@ Edit .env with your project and deployed index identifiers. Never commit it.
 Compare similarity metrics
 The benchmark uses labelled questions from evaluation/retrieval_eval.jsonl. Add representative HR questions and relevant section IDs for meaningful results.
 
-python -m app.cli benchmark-retrieval
+**python -m app.cli benchmark-retrieval**
 It reports Recall@K, MRR, nDCG@K, Precision@K and latency for cosine, Euclidean and Manhattan. Configure VECTOR_DISTANCE to the best supported Vertex metric (cosine or Euclidean; Manhattan is offline-only).
 
 Provision Vector Search
 Set at least GOOGLE_CLOUD_PROJECT, VECTOR_LOCATION, EMBEDDING_DIMENSION, and VECTOR_DISTANCE in .env, then run:
 
-python -m app.cli provision-vector-search
+**python -m app.cli provision-vector-search**
 This idempotent command creates or reuses:
 
 A Tree-AH index configured with STREAM_UPDATE
@@ -49,27 +49,27 @@ It prints VECTOR_INDEX_ID, VECTOR_INDEX_ENDPOINT_ID, and VECTOR_DEPLOYED_INDEX_I
 Ingest into Vertex AI Vector Search
 After provisioning, embed and upsert the corpus:
 
-python -m app.cli ingest --data-dir data/indian_legal_law_data
+**python -m app.cli ingest --data-dir data/indian_legal_law_data**
 Ingestion is idempotent: stable SHA-256 chunk IDs are upserted. A local artifacts/manifest.jsonl metadata manifest is created so retrieved numeric vectors can be resolved to their legal text and citations. In production, place this manifest in durable shared storage (for example Cloud Storage/Firestore) and mount or download it before starting each API instance.
 
 Embedding progress is checkpointed in artifacts/embedding_cache.jsonl. Interrupted or quota-limited runs resume from completed chunks. The default EMBEDDING_REQUESTS_PER_MINUTE=10 is deliberately conservative; set it to a value within your project's online_prediction_requests_per_base_model quota. If 429 errors persist at a low rate, request a quota increase in Google Cloud.
 
 Run
-uvicorn app.main:app --reload
+**uvicorn app.main:app --reload**
 Open http://localhost:8081. API docs are at http://localhost:8081/docs.
 
 Evaluate
 Retriever:
 
-python -m app.cli evaluate-retriever
+**python -m app.cli evaluate-retriever**
 The command prints and saves a per-question report containing expected sections, retrieved Acts/sections, rank, relevance, raw Vector Search distance, Recall@K, Precision@K, MRR, nDCG, and latency in artifacts/retrieval_evaluation.json.
 
 Inspect retrieval for any individual chatbot question:
 
-python -m app.cli diagnose-retrieval --question "How is gratuity determined?" --top-k 6
+**python -m app.cli diagnose-retrieval --question "How is gratuity determined?" --top-k 6**
 Generator (calls Gemini and therefore incurs cost):
 
-python -m app.cli evaluate-generator
+**python -m app.cli evaluate-generator**
 The automated starter suite reports citation validity, citation coverage, expected-fact recall, refusal correctness, and latency. Extend it with an LLM-as-judge rubric for groundedness and answer relevance, then calibrate that judge against periodic human legal review.
 
 Recommended production metric design:
