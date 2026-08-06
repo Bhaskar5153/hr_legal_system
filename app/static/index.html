@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LegalHR — Indian Labour Law Assistant</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand-mark">न्या</div>
+      <div>
+        <p class="eyebrow">INDIAN LABOUR LAW</p>
+        <h1>LegalHR Assistant</h1>
+      </div>
+      <span class="status"><i></i> Vertex AI</span>
+    </header>
+
+    <section id="chat" class="chat" aria-live="polite">
+      <article class="message assistant">
+        <div class="avatar">N</div>
+        <div class="bubble">
+          <p>Namaste. Ask me an HR question about wages, maternity benefits,
+            gratuity, workplace harassment, industrial disputes, or the other laws in this corpus.</p>
+          <p class="note">I’ll answer from retrieved statutory sections and show my sources.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="suggestions" aria-label="Suggested questions">
+      <button>How is gratuity eligibility calculated?</button>
+      <button>What maternity benefits must an employer provide?</button>
+      <button>What are the rules for payment of wages?</button>
+    </section>
+
+    <form id="chat-form">
+      <label for="question" class="sr-only">Your HR law question</label>
+      <textarea id="question" rows="1" maxlength="4000"
+        placeholder="Ask an Indian labour-law question…" required></textarea>
+      <button class="send" type="submit" aria-label="Send question">➜</button>
+    </form>
+    <footer>General legal information, not legal advice. Verify current and state-specific law.</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
